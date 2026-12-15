@@ -383,6 +383,49 @@ class Repository:
         )
         return row is not None
 
+    # --- billing ----------------------------------------------------------
+
+    def upsert_billing_interval(
+        self,
+        *,
+        interval_id: str,
+        node_id: str,
+        team: str,
+        hourly_price: float,
+        started_at: int,
+        ended_at: int,
+        billed_seconds: int,
+        cost: float,
+    ) -> None:
+        self.db.execute(
+            """
+            INSERT INTO billing_intervals (
+                interval_id, node_id, team, hourly_price,
+                started_at, ended_at, billed_seconds, cost
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(interval_id) DO UPDATE SET
+                team = excluded.team,
+                ended_at = excluded.ended_at,
+                billed_seconds = excluded.billed_seconds,
+                cost = excluded.cost
+            """,
+            (
+                interval_id,
+                node_id,
+                team,
+                hourly_price,
+                started_at,
+                ended_at,
+                billed_seconds,
+                cost,
+            ),
+        )
+
+    def list_billing_intervals(self) -> List[sqlite3.Row]:
+        return self.db.fetchall(
+            "SELECT * FROM billing_intervals ORDER BY started_at, node_id"
+        )
+
 
 def _event_from_row(row: sqlite3.Row) -> ScheduledEvent:
     return ScheduledEvent(

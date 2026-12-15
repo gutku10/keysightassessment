@@ -21,6 +21,7 @@ from app.broker.models import (
     payloads_match,
     validate_job_request,
 )
+from app.broker.billing import BillingEngine, CostReport
 from app.broker.policies import PriorityFifoPolicy, SchedulingPolicy
 from app.broker.provider import (
     CapacityUnavailable,
@@ -72,6 +73,7 @@ class BrokerService:
         self.engine = SimulationEngine(self.clock, self.repo)
         self.policy = policy or PriorityFifoPolicy()
         self.provider = provider or FakeCloudProvider(self.config)
+        self.billing = BillingEngine(self.repo, self.config)
         self._restore_provider_if_needed()
 
     # --- public API -------------------------------------------------------
@@ -190,6 +192,10 @@ class BrokerService:
     def run_until_idle(self) -> int:
         return self.engine.run_until_idle(self.handle_event)
 
+    def cost_report(self, start: int, end: int) -> CostReport:
+        """Team infrastructure costs for a simulated time window."""
+        return self.billing.cost_report(start, end)
+
     # --- event handling ---------------------------------------------------
 
     def handle_event(self, event: ScheduledEvent) -> None:
@@ -299,7 +305,8 @@ class BrokerService:
             hourly_price=launch.hourly_price,
             state=NodeState.BOOTING,
             launched_at=launch.launched_at,
-            owner_team=None,
+            # Pin team at launch so failed startups still have a billable owner.
+            owner_team=job.team,
         )
         self.repo.insert_node(node)
         self.repo.insert_reservation(
@@ -327,6 +334,9 @@ class BrokerService:
             return
         if node.owner_team is None:
             node.owner_team = job.team
+        elif node.owner_team != job.team:
+            # Defense in depth — placement should have prevented this.
+            return
         node.idle_since = None
         self.repo.update_node(node)
 
@@ -413,6 +423,7 @@ class BrokerService:
         node.state = NodeState.FAILED
         node.terminated_at = self.clock.now
         self.repo.update_node(node)
+        self.billing.record_closed_interval(node)
         self.repo.delete_reservations_for_node(node.node_id)
         self.schedule_pending()
         self._ensure_scheduler_retry(attempt=0)
@@ -447,6 +458,7 @@ class BrokerService:
         node.terminated_at = self.clock.now
         node.idle_since = None
         self.repo.update_node(node)
+        self.billing.record_closed_interval(node)
         self.schedule_pending()
 
     def _on_scheduler_retry(self, event: ScheduledEvent) -> None:
