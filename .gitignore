@@ -33,6 +33,7 @@ results/*
 !results/.gitkeep
 !results/*.json
 !results/*.csv
+!results/*.md
 
 # Docs
 docs/

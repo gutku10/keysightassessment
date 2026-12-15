@@ -1,0 +1,155 @@
+{
+  "priority_fifo": {
+    "policy": "priority_fifo",
+    "submitted_jobs": 494,
+    "accepted_jobs": 492,
+    "rejected_jobs": 2,
+    "reject_reasons": {
+      "invalid_gpus:3": 1,
+      "invalid_gpus:16": 1
+    },
+    "terminal_counts": {
+      "SUCCEEDED": 443,
+      "CANCELLED": 18,
+      "FAILED": 31
+    },
+    "never_started": 0,
+    "wait_seconds_by_team": {
+      "forecast": {
+        "p50": 283.0,
+        "p95": 1140.0,
+        "p99": 1768.8899999999987,
+        "n": 64
+      },
+      "nlp": {
+        "p50": 299.0,
+        "p95": 683.8000000000001,
+        "p99": 1871.3999999999864,
+        "n": 83
+      },
+      "platform": {
+        "p50": 249.0,
+        "p95": 12485.799999999997,
+        "p99": 13520.839999999998,
+        "n": 25
+      },
+      "speech": {
+        "p50": 346.0,
+        "p95": 887.75,
+        "p99": 1419.3000000000009,
+        "n": 56
+      },
+      "vision": {
+        "p50": 5163.5,
+        "p95": 13344.3,
+        "p99": 14227.11,
+        "n": 264
+      }
+    },
+    "total_infrastructure_cost": 2977.1855555555558,
+    "cost_by_team": {
+      "forecast": 247.3486111111111,
+      "nlp": 619.0331944444445,
+      "platform": 381.9536111111111,
+      "speech": 1134.7594444444444,
+      "vision": 594.0906944444445
+    },
+    "consumed_gpu_hours": 2103.699999999999,
+    "idle_cost": 134.21958333333333,
+    "gpu_utilization": 0.7679277908655835,
+    "provider_stats": {
+      "accepted_launches": 202,
+      "rejected_capacity": 28,
+      "rejected_max_nodes": 31927,
+      "startup_failures_planned": 4
+    },
+    "simulation_end": 580449,
+    "notes": [
+      "Simulated time origin = first accepted submission (UTC-normalized).",
+      "Invalid GPU rows rejected; duplicates kept as separate jobs.",
+      "Scheduler uses estimated_minutes only; actual_minutes drive completion.",
+      "Final idle timeout window included so nodes can be reaped before cost report."
+    ]
+  },
+  "team_round_robin": {
+    "policy": "team_round_robin",
+    "submitted_jobs": 494,
+    "accepted_jobs": 492,
+    "rejected_jobs": 2,
+    "reject_reasons": {
+      "invalid_gpus:3": 1,
+      "invalid_gpus:16": 1
+    },
+    "terminal_counts": {
+      "SUCCEEDED": 443,
+      "CANCELLED": 18,
+      "FAILED": 31
+    },
+    "never_started": 0,
+    "wait_seconds_by_team": {
+      "forecast": {
+        "p50": 259.5,
+        "p95": 2355.249999999999,
+        "p99": 2771.9599999999996,
+        "n": 64
+      },
+      "nlp": {
+        "p50": 328.0,
+        "p95": 2043.7999999999977,
+        "p99": 2862.3999999999987,
+        "n": 83
+      },
+      "platform": {
+        "p50": 0.0,
+        "p95": 16873.999999999996,
+        "p99": 17231.6,
+        "n": 25
+      },
+      "speech": {
+        "p50": 358.0,
+        "p95": 877.75,
+        "p99": 1487.5000000000005,
+        "n": 56
+      },
+      "vision": {
+        "p50": 7203.5,
+        "p95": 17743.05,
+        "p99": 18304.85,
+        "n": 264
+      }
+    },
+    "total_infrastructure_cost": 2987.7829166666675,
+    "cost_by_team": {
+      "forecast": 250.5025,
+      "nlp": 624.4566666666667,
+      "platform": 408.0213888888889,
+      "speech": 1131.9769444444446,
+      "vision": 572.8254166666666
+    },
+    "consumed_gpu_hours": 2103.699999999999,
+    "idle_cost": 127.27375000000005,
+    "gpu_utilization": 0.7645627759977204,
+    "provider_stats": {
+      "accepted_launches": 195,
+      "rejected_capacity": 27,
+      "rejected_max_nodes": 34605,
+      "startup_failures_planned": 4
+    },
+    "simulation_end": 580406,
+    "notes": [
+      "Simulated time origin = first accepted submission (UTC-normalized).",
+      "Invalid GPU rows rejected; duplicates kept as separate jobs.",
+      "Scheduler uses estimated_minutes only; actual_minutes drive completion.",
+      "Final idle timeout window included so nodes can be reaped before cost report."
+    ]
+  },
+  "comparison": {
+    "fifo_total_cost": 2977.1855555555558,
+    "rr_total_cost": 2987.7829166666675,
+    "fifo_gpu_utilization": 0.7679277908655835,
+    "rr_gpu_utilization": 0.7645627759977204,
+    "fifo_never_started": 0,
+    "rr_never_started": 0,
+    "interpretation": "Round-robin vs Priority-FIFO: cost delta $10.60, utilization delta -0.003. FIFO favors high-priority jobs (often from busy teams like vision); round-robin spreads starts across teams and can change packing/cost. Starvation risk remains for large GPU jobs under either policy when smaller jobs keep filling residual capacity (no backfill guard)."
+  }
+}
