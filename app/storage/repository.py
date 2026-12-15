@@ -326,6 +326,63 @@ class Repository:
         assert row is not None
         return row["rng_state_json"], row["outages_json"], int(row["next_node_seq"])
 
+    # --- capacity reservations --------------------------------------------
+
+    def insert_reservation(
+        self,
+        reservation_id: str,
+        job_id: str,
+        node_type: str,
+        gpus: int,
+        created_at: int,
+        node_id: Optional[str] = None,
+    ) -> None:
+        self.db.execute(
+            """
+            INSERT INTO capacity_reservations (
+                reservation_id, job_id, node_type, gpus, created_at, node_id
+            ) VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (reservation_id, job_id, node_type, gpus, created_at, node_id),
+        )
+
+    def get_reservation_for_job(self, job_id: str) -> Optional[sqlite3.Row]:
+        return self.db.fetchone(
+            "SELECT * FROM capacity_reservations WHERE job_id = ?", (job_id,)
+        )
+
+    def delete_reservation_for_job(self, job_id: str) -> None:
+        self.db.execute(
+            "DELETE FROM capacity_reservations WHERE job_id = ?", (job_id,)
+        )
+
+    def delete_reservations_for_node(self, node_id: str) -> None:
+        self.db.execute(
+            "DELETE FROM capacity_reservations WHERE node_id = ?", (node_id,)
+        )
+
+    def sum_reserved_gpus_for_node(self, node_id: str) -> int:
+        row = self.db.fetchone(
+            """
+            SELECT COALESCE(SUM(gpus), 0) AS used
+            FROM capacity_reservations
+            WHERE node_id = ?
+            """,
+            (node_id,),
+        )
+        return int(row["used"]) if row else 0
+
+    def has_pending_event_type(self, event_type: str) -> bool:
+        row = self.db.fetchone(
+            """
+            SELECT 1 AS ok FROM events
+            WHERE status = 'PENDING' AND event_type = ?
+            LIMIT 1
+            """,
+            (event_type,),
+        )
+        return row is not None
+
 
 def _event_from_row(row: sqlite3.Row) -> ScheduledEvent:
     return ScheduledEvent(
