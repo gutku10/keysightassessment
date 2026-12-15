@@ -23,6 +23,7 @@ from app.api.schemas import HealthResponse
 from app.broker.provider import FakeCloudProvider
 from app.broker.service import BrokerService
 from app.config import BrokerConfig
+from app.retrieval.engine import RetrievalEngine
 from app.storage.database import Database
 
 
@@ -31,6 +32,7 @@ def create_app(
     db_path: Optional[str] = None,
     config: Optional[BrokerConfig] = None,
     broker: Optional[BrokerService] = None,
+    retrieval_engine: Optional[RetrievalEngine] = None,
 ) -> FastAPI:
     """App factory — tests inject an in-memory broker; production uses a file DB."""
 
@@ -41,6 +43,7 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        app.state.retrieval = retrieval_engine or RetrievalEngine.from_jsonl(config=cfg)
         if broker is not None:
             app.state.broker = broker
             app.state.db = broker.db
@@ -60,7 +63,7 @@ def create_app(
         title="Shared GPU Job Broker",
         version="0.1.0",
         description=(
-            "Event-driven GPU job broker with simulated time. "
+            "Event-driven GPU job broker with simulated time and failure retrieval. "
             "Use POST /api/v1/simulation/advance to move the clock."
         ),
         lifespan=lifespan,
@@ -76,11 +79,13 @@ def create_app(
         svc: BrokerService = application.state.broker
         return HealthResponse(status="ok", simulated_time=svc.clock.now)
 
-    # For TestClient with injected broker, lifespan may not set state before
-    # first request in some versions — allow pre-binding.
+    # Pre-bind for TestClient before lifespan runs.
     if broker is not None:
         application.state.broker = broker
         application.state.db = broker.db
+    application.state.retrieval = retrieval_engine or RetrievalEngine.from_jsonl(
+        config=cfg
+    )
 
     return application
 

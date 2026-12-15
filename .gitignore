@@ -28,9 +28,11 @@ venv/
 *.log
 tmp/
 
-# Generated results (keep directory via .gitkeep)
+# Generated results (keep directory + measured eval/replay artifacts)
 results/*
 !results/.gitkeep
+!results/*.json
+!results/*.csv
 
 # Docs
 docs/

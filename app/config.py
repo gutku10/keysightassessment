@@ -71,7 +71,9 @@ class BrokerConfig:
     # Retrieval
     retrieval_strategy: str = "tfidf"
     retrieval_top_k: int = 5
-    retrieval_min_score: float = 0.05
+    # Absolute cosine floor; flat top-2 distributions are also rejected in
+    # TfidfRetriever (helps off-topic / no-match questions).
+    retrieval_min_score: float = 0.15
 
     # Node catalog (replaceable for tests)
     node_catalog: Dict[str, NodeTypeSpec] = field(

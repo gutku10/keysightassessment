@@ -180,15 +180,6 @@ def test_queue_and_cost_report(client):
     assert "forecast" in teams
 
 
-def test_retrieval_not_implemented(client):
-    http, _ = client
-    resp = http.post(
-        "/api/v1/retrieval/search",
-        json={"query": "cuda oom", "top_k": 3},
-    )
-    assert resp.status_code == 501
-
-
 def test_job_not_found(client):
     http, _ = client
     assert http.get("/api/v1/jobs/missing").status_code == 404

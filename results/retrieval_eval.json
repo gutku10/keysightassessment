@@ -1,0 +1,425 @@
+{
+  "precision_at_3": 0.9074074074074073,
+  "precision_at_5": 0.8,
+  "n_relevant_questions": 18,
+  "n_no_match_questions": 6,
+  "no_match_accuracy": 1.0,
+  "per_query": [
+    {
+      "qid": "Q01",
+      "query": "rank aborted communicator error",
+      "type": "relevant",
+      "retrieved_ids": [
+        "F027",
+        "F028",
+        "F029",
+        "F025",
+        "F026"
+      ],
+      "scores": [
+        0.5123,
+        0.3945,
+        0.3855,
+        0.3811,
+        0.3781
+      ],
+      "precision_at_3": 1.0,
+      "precision_at_5": 1.0
+    },
+    {
+      "qid": "Q02",
+      "query": "loss turned to NaN after a few epochs",
+      "type": "relevant",
+      "retrieved_ids": [
+        "F022",
+        "F023",
+        "F020",
+        "F019",
+        "F021"
+      ],
+      "scores": [
+        0.8509,
+        0.7182,
+        0.6192,
+        0.5897,
+        0.5884
+      ],
+      "precision_at_3": 1.0,
+      "precision_at_5": 1.0
+    },
+    {
+      "qid": "Q04",
+      "query": "job crashed saving a checkpoint, disk is full",
+      "type": "relevant",
+      "retrieved_ids": [
+        "F034",
+        "F031",
+        "F035",
+        "F033",
+        "F032"
+      ],
+      "scores": [
+        0.7267,
+        0.7155,
+        0.7079,
+        0.6586,
+        0.6571
+      ],
+      "precision_at_3": 1.0,
+      "precision_at_5": 1.0
+    },
+    {
+      "qid": "Q05",
+      "query": "my training job died, GPU memory exhausted",
+      "type": "relevant",
+      "retrieved_ids": [
+        "F910",
+        "F912",
+        "F911",
+        "F002",
+        "F005"
+      ],
+      "scores": [
+        0.4493,
+        0.3175,
+        0.3172,
+        0.2922,
+        0.2872
+      ],
+      "precision_at_3": 1.0,
+      "precision_at_5": 1.0
+    },
+    {
+      "qid": "Q06",
+      "query": "job cannot download its container image, access denied",
+      "type": "relevant",
+      "retrieved_ids": [
+        "F009",
+        "F011",
+        "F010",
+        "F015",
+        "F013"
+      ],
+      "scores": [
+        0.4383,
+        0.427,
+        0.4127,
+        0.4025,
+        0.3973
+      ],
+      "precision_at_3": 1.0,
+      "precision_at_5": 0.6
+    },
+    {
+      "qid": "Q07",
+      "query": "cannot read the training data, permission problem",
+      "type": "relevant",
+      "retrieved_ids": [
+        "F015",
+        "F013",
+        "F017",
+        "F009",
+        "F011"
+      ],
+      "scores": [
+        0.5646,
+        0.5573,
+        0.4161,
+        0.32,
+        0.31
+      ],
+      "precision_at_3": 1.0,
+      "precision_at_5": 0.6
+    },
+    {
+      "qid": "Q08",
+      "query": "interruptible node was taken back and killed the job",
+      "type": "relevant",
+      "retrieved_ids": [
+        "F040",
+        "F037",
+        "F041",
+        "F039",
+        "F038"
+      ],
+      "scores": [
+        0.4468,
+        0.3992,
+        0.3947,
+        0.3787,
+        0.3057
+      ],
+      "precision_at_3": 1.0,
+      "precision_at_5": 1.0
+    },
+    {
+      "qid": "Q09",
+      "query": "multi-GPU run hangs then times out in all-reduce",
+      "type": "relevant",
+      "retrieved_ids": [
+        "F027",
+        "F028",
+        "F029",
+        "F026",
+        "F025"
+      ],
+      "scores": [
+        0.6298,
+        0.5157,
+        0.5007,
+        0.4938,
+        0.4934
+      ],
+      "precision_at_3": 1.0,
+      "precision_at_5": 1.0
+    },
+    {
+      "qid": "Q10",
+      "query": "no space left on device in scratch",
+      "type": "relevant",
+      "retrieved_ids": [
+        "F034",
+        "F031",
+        "F035",
+        "F033",
+        "F032"
+      ],
+      "scores": [
+        0.7264,
+        0.7151,
+        0.7029,
+        0.6562,
+        0.6296
+      ],
+      "precision_at_3": 1.0,
+      "precision_at_5": 1.0
+    },
+    {
+      "qid": "Q13",
+      "query": "dataset file missing at startup",
+      "type": "relevant",
+      "retrieved_ids": [
+        "F016",
+        "F014",
+        "F018",
+        "F049"
+      ],
+      "scores": [
+        0.3164,
+        0.3144,
+        0.1519,
+        0.1512
+      ],
+      "precision_at_3": 1.0,
+      "precision_at_5": 0.6
+    },
+    {
+      "qid": "Q14",
+      "query": "node vanished mid run, termination notice",
+      "type": "relevant",
+      "retrieved_ids": [
+        "F039",
+        "F038"
+      ],
+      "scores": [
+        0.3248,
+        0.2706
+      ],
+      "precision_at_3": 0.6666666666666666,
+      "precision_at_5": 0.4
+    },
+    {
+      "qid": "Q15",
+      "query": "access denied, the token has expired",
+      "type": "relevant",
+      "retrieved_ids": [
+        "F015",
+        "F013",
+        "F017",
+        "F009",
+        "F011"
+      ],
+      "scores": [
+        0.5177,
+        0.5109,
+        0.3934,
+        0.3822,
+        0.3699
+      ],
+      "precision_at_3": 0.0,
+      "precision_at_5": 0.0
+    },
+    {
+      "qid": "Q18",
+      "query": "image pull keeps backing off with 401",
+      "type": "relevant",
+      "retrieved_ids": [
+        "F007",
+        "F008",
+        "F009",
+        "F011",
+        "F010"
+      ],
+      "scores": [
+        0.6159,
+        0.5657,
+        0.2406,
+        0.234,
+        0.2263
+      ],
+      "precision_at_3": 1.0,
+      "precision_at_5": 1.0
+    },
+    {
+      "qid": "Q19",
+      "query": "container killed with exit code 137",
+      "type": "relevant",
+      "retrieved_ids": [
+        "F912",
+        "F911",
+        "F004",
+        "F006"
+      ],
+      "scores": [
+        0.6748,
+        0.6741,
+        0.3458,
+        0.2433
+      ],
+      "precision_at_3": 1.0,
+      "precision_at_5": 0.8
+    },
+    {
+      "qid": "Q20",
+      "query": "torch complains driver too old for CUDA",
+      "type": "relevant",
+      "retrieved_ids": [
+        "F051",
+        "F050",
+        "F049",
+        "F052",
+        "F053"
+      ],
+      "scores": [
+        0.2484,
+        0.2291,
+        0.2159,
+        0.2126,
+        0.2122
+      ],
+      "precision_at_3": 1.0,
+      "precision_at_5": 1.0
+    },
+    {
+      "qid": "Q21",
+      "query": "training blew up, gradients infinite",
+      "type": "relevant",
+      "retrieved_ids": [
+        "F022",
+        "F023",
+        "F024",
+        "F020",
+        "F019"
+      ],
+      "scores": [
+        0.6723,
+        0.5608,
+        0.4365,
+        0.3795,
+        0.3618
+      ],
+      "precision_at_3": 1.0,
+      "precision_at_5": 1.0
+    },
+    {
+      "qid": "Q22",
+      "query": "libcudnn missing when starting the job",
+      "type": "relevant",
+      "retrieved_ids": [
+        "F049",
+        "F052"
+      ],
+      "scores": [
+        0.3951,
+        0.3936
+      ],
+      "precision_at_3": 0.6666666666666666,
+      "precision_at_5": 0.4
+    },
+    {
+      "qid": "Q24",
+      "query": "token rejected, says expired",
+      "type": "relevant",
+      "retrieved_ids": [
+        "F047",
+        "F045",
+        "F043",
+        "F044",
+        "F046"
+      ],
+      "scores": [
+        0.6522,
+        0.6241,
+        0.5572,
+        0.5486,
+        0.4547
+      ],
+      "precision_at_3": 1.0,
+      "precision_at_5": 1.0
+    },
+    {
+      "qid": "Q03",
+      "query": "can I run two jobs on one GPU",
+      "type": "no_match",
+      "retrieved_ids": [],
+      "scores": [],
+      "correct_empty": true
+    },
+    {
+      "qid": "Q11",
+      "query": "how do I reset my account password",
+      "type": "no_match",
+      "retrieved_ids": [],
+      "scores": [],
+      "correct_empty": true
+    },
+    {
+      "qid": "Q12",
+      "query": "where can I find the quarterly report",
+      "type": "no_match",
+      "retrieved_ids": [],
+      "scores": [],
+      "correct_empty": true
+    },
+    {
+      "qid": "Q16",
+      "query": "what is the maintenance window for the cluster",
+      "type": "no_match",
+      "retrieved_ids": [],
+      "scores": [],
+      "correct_empty": true
+    },
+    {
+      "qid": "Q17",
+      "query": "how do I rename my team",
+      "type": "no_match",
+      "retrieved_ids": [],
+      "scores": [],
+      "correct_empty": true
+    },
+    {
+      "qid": "Q23",
+      "query": "how do I add a teammate to my group",
+      "type": "no_match",
+      "retrieved_ids": [],
+      "scores": [],
+      "correct_empty": true
+    }
+  ],
+  "config": {
+    "strategy": "tfidf",
+    "min_score": 0.15,
+    "failures": "/Users/utkrishtagrawal/Projects/Keysight/RnD_Engineer_4_RAG/keysight/data/01b_failure_logs.jsonl",
+    "queries": "/Users/utkrishtagrawal/Projects/Keysight/RnD_Engineer_4_RAG/keysight/data/01c_retrieval_queries.jsonl"
+  }
+}
