@@ -6,10 +6,12 @@ Business rules live in the broker service, not here.
 
 from __future__ import annotations
 
+import json
 import sqlite3
 from typing import List, Optional
 
 from app.broker.models import Allocation, Job, JobStatus, Node, NodeState, Priority
+from app.simulation.events import EventStatus, EventType, ScheduledEvent
 from app.storage.database import Database
 
 
@@ -263,3 +265,77 @@ class Repository:
             (node_id,),
         )
         return int(row["used"]) if row else 0
+
+    # --- events -----------------------------------------------------------
+
+    def insert_event(self, event: ScheduledEvent) -> None:
+        self.db.execute(
+            """
+            INSERT INTO events (
+                event_id, event_type, execute_at, sequence_no, payload_json,
+                status, related_job_id, related_node_id, idle_epoch
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                event.event_id,
+                event.event_type.value,
+                event.execute_at,
+                event.sequence_no,
+                event.payload_json(),
+                event.status.value,
+                event.related_job_id,
+                event.related_node_id,
+                event.idle_epoch,
+            ),
+        )
+
+    def update_event_status(self, event_id: str, status: EventStatus) -> None:
+        self.db.execute(
+            "UPDATE events SET status = ? WHERE event_id = ?",
+            (status.value, event_id),
+        )
+
+    def list_pending_events(self) -> List[ScheduledEvent]:
+        rows = self.db.fetchall(
+            """
+            SELECT * FROM events
+            WHERE status = 'PENDING'
+            ORDER BY execute_at, sequence_no
+            """
+        )
+        return [_event_from_row(r) for r in rows]
+
+    # --- provider state ---------------------------------------------------
+
+    def save_provider_state(
+        self, rng_state_json: str, outages_json: str, next_node_seq: int
+    ) -> None:
+        self.db.execute(
+            """
+            UPDATE provider_state
+            SET rng_state_json = ?, outages_json = ?, next_node_seq = ?
+            WHERE id = 1
+            """,
+            (rng_state_json, outages_json, next_node_seq),
+        )
+
+    def load_provider_state(self) -> tuple[str, str, int]:
+        row = self.db.fetchone(
+            "SELECT rng_state_json, outages_json, next_node_seq FROM provider_state WHERE id = 1"
+        )
+        assert row is not None
+        return row["rng_state_json"], row["outages_json"], int(row["next_node_seq"])
+
+
+def _event_from_row(row: sqlite3.Row) -> ScheduledEvent:
+    return ScheduledEvent(
+        execute_at=row["execute_at"],
+        sequence_no=row["sequence_no"],
+        event_type=EventType(row["event_type"]),
+        event_id=row["event_id"],
+        payload=json.loads(row["payload_json"] or "{}"),
+        status=EventStatus(row["status"]),
+        related_job_id=row["related_job_id"],
+        related_node_id=row["related_node_id"],
+        idle_epoch=row["idle_epoch"],
+    )
