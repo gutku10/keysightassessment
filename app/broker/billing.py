@@ -1,6 +1,6 @@
 """Billing and cost reporting.
 
-Policy (documented for interview):
+Policy:
   - Billing starts when a launch is accepted (node.launched_at).
   - Per-second pricing; each node is billed at least ``billing_minimum_seconds``.
   - Failed startups that were accepted are billed (launch → FAILED).
