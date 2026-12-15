@@ -9,6 +9,7 @@ venv/
 .env
 .env.*
 
+
 # Database
 *.db
 *.sqlite
@@ -26,3 +27,16 @@ venv/
 # Temporary files
 *.log
 tmp/
+
+# Generated results (keep directory via .gitkeep)
+results/*
+!results/.gitkeep
+
+# Docs
+docs/
+
+# Downloaded model weights (if added later)
+models/
+*.bin
+*.pt
+*.onnx
